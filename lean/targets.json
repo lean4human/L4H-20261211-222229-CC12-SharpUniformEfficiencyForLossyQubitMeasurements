@@ -24,6 +24,30 @@
           "value": "当共享猜测只需确定第一项测量的有效结果时，仅凭与第一项测量轴的最大夹角来确定可统一保证的最优探测效率。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero angle the axes are collinear and a common sharp measurement with output relabeling and loss covers the efficiency endpoint. At pi over two an orthogonal axis attains the maximum and the threshold is two thirds.",
+        "correspondence": {
+          "conclusion": "The universal family guarantee holds precisely up to and including the threshold. Its converse direction asserts existence of a family failing partial joint measurability at every efficiency above that threshold.",
+          "correspondence": "The finite setting index starts at zero in Lean. Absolute inner products and one attained cosine bound encode the exact axis angle. The witness clauses reproduce normalization, common marginals, observed effects and first-setting determinism.",
+          "definitions": "Use the lossy projective qubit effects from Equations Thirteen and Nineteen and the deterministic partial parent POVMs of Definition Two. Only the first setting has a nonempty guessed subset.",
+          "hypotheses": "The family is finite, indexed and has at least three settings. All Bloch vectors are real unit vectors, the angle is the exact maximum acute angle with the first axis and the efficiency is common.",
+          "reviewer": "site-review-TbIjSONNYACGd6tdArvMjkiskp9JARuSfWHeJJxW6UM",
+          "scope": "The mathematical claim is the first-setting uniform threshold for three or more settings. Equation Thirty-Six treats two settings and case c asks a separate question with conclusive guesses at every setting.",
+          "source_statement": "Section Four, subsection B, case d of arXiv preprint 2605.16151 version one gives the sufficient bound and the largest axis angle in Equations Thirty-Seven and Thirty-Eight, then reports numerical tightness using a symmetric triple."
+        },
+        "dependencies": "The source uses Definition Two, Observation Two and the lossy Pauli model. Appendix D gives the sufficient construction. The independent sharpness question in this version is motivated by numerical data.",
+        "domains": "All real angles from zero to pi over two and all real efficiencies from zero to one are included. Labels may repeat an axis. The matrix space is complex and two-dimensional on each side.",
+        "evidence": {
+          "audit_sha256": "a7ed99652a5477d96cc4ba21fd3eebaf445a474fbbd4d1e863fe1a5923db007b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e55a9a91f147c620808dea0b07f98dee70c8b78758ecd6bf7d70bfd45cfd3b26"
+        },
+        "nonvacuity": "The symmetric triple has the prescribed maximum at every angle. Duplicating the first measurement fills any larger indexed family and preserves the maximum.",
+        "preparer": "site-publication-9ce2fb157f2f62e1d24dcab22f85d3f70d7f18c7",
+        "reviewer": "site-review-TbIjSONNYACGd6tdArvMjkiskp9JARuSfWHeJJxW6UM",
+        "source_sha256": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14",
+        "target_digest": "2928c909627b7d74ea9f161fd69b3baed4f1b1f30c9c2c37ca456af4c42d3f0c"
+      },
       "source": {
         "authors": [
           "Edwin Peter Lobo",
@@ -36,7 +60,7 @@
         "revision": "9ce2fb157f2f62e1d24dcab22f85d3f70d7f18c7",
         "sha256": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2928c909627b7d74ea9f161fd69b3baed4f1b1f30c9c2c37ca456af4c42d3f0c"
     }
   }
