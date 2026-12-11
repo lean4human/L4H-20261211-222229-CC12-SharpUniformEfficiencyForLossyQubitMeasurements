@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222229-CC12-SharpUniformEfficiencyForLossyQubitMeasurements",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $n\\ge 3$, an angle $\\theta\\in[0,\\pi/2]$, and a common detection efficiency $\\eta\\in[0,1]$. Among indexed families of $n$ unit Bloch vectors $r_1,\\ldots,r_n\\in\\mathbb{R}^3$, consider all those with\n$$\n\\max_{2\\le y\\le n}\\arccos\\bigl(\\lvert r_1\\cdot r_y\\rvert\\bigr)=\\theta.\n$$\nIs it true for every $n$, $\\theta$, and $\\eta$ in these ranges that **every** family at that angle is $G$-jointly measurable at efficiency $\\eta$ if and only if\n$$\n\\eta\\le \\frac{1+\\sin\\theta}{1+2\\sin\\theta}?\n$$\nThe paper proves the sufficient direction. Sharpness asks whether for every efficiency above the bound there is a family of the prescribed size and angle that fails $G$-joint measurability. The authors report numerical evidence from the symmetric triple $r_1=\\hat z$, $r_2=\\cos\\theta\\,\\hat z+\\sin\\theta\\,\\hat x$, $r_3=\\cos\\theta\\,\\hat z-\\sin\\theta\\,\\hat x$, where $\\hat x$ and $\\hat z$ are the standard coordinate unit vectors.",
+          "title": "Sharp uniform efficiency bound for lossy qubit measurements",
+          "value": "Determines the best detection efficiency guaranteed by the largest angle with the first measurement axis, when only the conclusive outcomes of the first measurement must be determined by the shared guess."
+        },
+        "zh": {
+          "statement": "固定整数 $n\\ge 3$、角度 $\\theta\\in[0,\\pi/2]$ 及共同探测效率 $\\eta\\in[0,1]$。在由 $n$ 个单位布洛赫向量 $r_1,\\ldots,r_n\\in\\mathbb{R}^3$ 构成的带编号测量族中，考虑所有满足\n$$\n\\max_{2\\le y\\le n}\\arccos\\bigl(\\lvert r_1\\cdot r_y\\rvert\\bigr)=\\theta\n$$\n的族。对上述范围内的每个 $n$、$\\theta$ 和 $\\eta$，是否有如下等价关系？该角度的**每个**测量族在效率 $\\eta$ 下都具有 $G$-联合可测性，当且仅当\n$$\n\\eta\\le \\frac{1+\\sin\\theta}{1+2\\sin\\theta}?\n$$\n原文证明了充分方向。紧性问题问的是，效率每次超过该界时，是否都存在一个具有指定测量数和角度且不具有 $G$-联合可测性的测量族。作者报告了对称三元组的数值证据，其中 $r_1=\\hat z$、$r_2=\\cos\\theta\\,\\hat z+\\sin\\theta\\,\\hat x$、$r_3=\\cos\\theta\\,\\hat z-\\sin\\theta\\,\\hat x$，$\\hat x$ 和 $\\hat z$ 为标准坐标单位向量。",
+          "title": "有损量子比特测量的最优统一效率界",
+          "value": "当共享猜测只需确定第一项测量的有效结果时，仅凭与第一项测量轴的最大夹角来确定可统一保证的最优探测效率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edwin Peter Lobo",
+          "Maria Balanzó-Juandó",
+          "Stefano Pironio"
+        ],
+        "locator": "Section Four, subsection B, case d, Equations Thirty-Seven and Thirty-Eight and the following paragraph on page eight.",
+        "path": "README.md",
+        "prior_credit": "Lobo, Balanzó-Juandó, and Pironio reported numerical evidence for sharpness using the symmetric triple. They proved the uniform sufficient bound in Appendix D.",
+        "revision": "9ce2fb157f2f62e1d24dcab22f85d3f70d7f18c7",
+        "sha256": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14"
+      },
+      "state": "preparing",
+      "target_digest": "2928c909627b7d74ea9f161fd69b3baed4f1b1f30c9c2c37ca456af4c42d3f0c"
+    }
+  }
 }
