@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $n\\ge 3$, an angle $\\theta\\in[0,\\pi/2]$, and a common detection efficiency $\\eta\\in[0,1]$. Among indexed families of $n$ unit Bloch vectors $r_1,\\ldots,r_n\\in\\mathbb{R}^3$, consider all those with",
+      "id": "family-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (θ η : ℝ), 0 ≤ θ → θ ≤ Real.pi / 2 → 0 ≤ η → η ≤ 1 →\n    ((∀ (r : Fin (n + 3) → Fin 3 → ℝ),\n      (∀ y, (∑ i : Fin 3, (r y i) ^ 2) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an integer $n\\ge 3$, an angle $\\theta\\in[0,\\pi/2]$, and a common detection efficiency $\\eta\\in[0,1]$. Among indexed families of $n$ unit Bloch vectors $r_1,\\ldots,r_n\\in\\mathbb{R}^3$, consider all those with\n$$\n\\max_{2\\le y\\le n}\\arccos\\bigl(\\lvert r_1\\cdot r_y\\rvert\\bigr)=\\theta.\n$$",
+      "id": "maximum-axis-angle",
+      "lean_fragment": "      (∀ y, (∑ i : Fin 3, (r y i) ^ 2) = 1) →\n      (∀ y, y ≠ 0 → Real.cos θ ≤ abs (∑ i : Fin 3, r 0 i * r y i)) →\n      (∃ y, y ≠ 0 ∧ abs (∑ i : Fin 3, r 0 i * r y i) = Real.cos θ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\boldsymbol{\\sigma}=(X,Y,Z)$ be the Pauli matrices and let $I$ be the identity on $\\mathbb{C}^2$. The lossy effects are\n$$\nB^\\eta_{\\pm\\mid y}=\\frac{\\eta}{2}(I\\pm r_y\\cdot\\boldsymbol{\\sigma}),\\qquad B^\\eta_{\\varnothing\\mid y}=(1-\\eta)I.\n$$",
+      "id": "lossy-pauli-effects",
+      "lean_fragment": "  let QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n  let blochMatrix (r : Fin 3 → ℝ) : QubitMatrix :=\n    !![(r 2 : ℂ), (r 0 : ℂ) - (r 1 : ℂ) * Complex.I;\n       (r 0 : ℂ) + (r 1 : ℂ) * Complex.I, -(r 2 : ℂ)]\n  let effect (η : ℝ) (r : Fin 3 → ℝ) (b : Fin 3) : QubitMatrix :=\n    if b = 2 then ((1 - η : ℝ) : ℂ) • (1 : QubitMatrix)\n    else (η : ℂ) • ((1 / 2 : ℂ) • ((1 : QubitMatrix) +\n      blochMatrix (if b = 0 then r else -r)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $G_1=\\{+,-\\}$ and $G_y=\\emptyset$ for $y\\ge 2$. A deterministic guess is a sign $g\\in\\{+,-\\}$ for the first setting. In the paper's definition, $G$-joint measurability means there are positive semidefinite two-by-two complex matrices $E_{g,b\\mid y}$ for $b\\in\\{+,-,\\varnothing\\}$, and common marginals $W_g$, satisfying",
+      "id": "guessing-scope",
+      "lean_fragment": "      (∀ b y, (∑ g : Fin 2, E g b y) = effect η (r y) b) ∧\n      (∀ g, Matrix.PosSemidef (W g - E g 2 0)) ∧\n      (∀ (g b : Fin 2), E g b.castSucc 0 = if b = g then W g - E g 2 0 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $G_1=\\{+,-\\}$ and $G_y=\\emptyset$ for $y\\ge 2$. A deterministic guess is a sign $g\\in\\{+,-\\}$ for the first setting. In the paper's definition, $G$-joint measurability means there are positive semidefinite two-by-two complex matrices $E_{g,b\\mid y}$ for $b\\in\\{+,-,\\varnothing\\}$, and common marginals $W_g$, satisfying\n$$\n\\sum_{g,b}E_{g,b\\mid y}=I,\\qquad \\sum_b E_{g,b\\mid y}=W_g,\\qquad\n\\sum_g E_{g,b\\mid y}=B^\\eta_{b\\mid y}\n$$",
+      "id": "parent-povms",
+      "lean_fragment": "  let jointlyMeasurable (n : ℕ) (η : ℝ) (r : Fin (n + 3) → Fin 3 → ℝ) : Prop :=\n    ∃ (E : Fin 2 → Fin 3 → Fin (n + 3) → QubitMatrix) (W : Fin 2 → QubitMatrix),\n      (∀ g b y, Matrix.PosSemidef (E g b y)) ∧\n      (∀ y, (∑ g : Fin 2, ∑ b : Fin 3, E g b y) = (1 : QubitMatrix)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $G_1=\\{+,-\\}$ and $G_y=\\emptyset$ for $y\\ge 2$. A deterministic guess is a sign $g\\in\\{+,-\\}$ for the first setting. In the paper's definition, $G$-joint measurability means there are positive semidefinite two-by-two complex matrices $E_{g,b\\mid y}$ for $b\\in\\{+,-,\\varnothing\\}$, and common marginals $W_g$, satisfying\n$$\n\\sum_{g,b}E_{g,b\\mid y}=I,\\qquad \\sum_b E_{g,b\\mid y}=W_g,\\qquad\n\\sum_g E_{g,b\\mid y}=B^\\eta_{b\\mid y}\n$$\nfor every applicable index. For each $g$, $S_g=W_g-E_{g,\\varnothing\\mid 1}$ is positive semidefinite and $E_{g,b\\mid 1}=\\mathbf{1}_{b=g}S_g$ for $b\\in\\{+,-\\}$. The settings with empty $G_y$ have zero starred effect. Setting labels can repeat a Bloch axis.",
+      "id": "common-and-observed-marginals",
+      "lean_fragment": "      (∀ y, (∑ g : Fin 2, ∑ b : Fin 3, E g b y) = (1 : QubitMatrix)) ∧\n      (∀ g y, (∑ b : Fin 3, E g b y) = W g) ∧\n      (∀ b y, (∑ g : Fin 2, E g b y) = effect η (r y) b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every applicable index. For each $g$, $S_g=W_g-E_{g,\\varnothing\\mid 1}$ is positive semidefinite and $E_{g,b\\mid 1}=\\mathbf{1}_{b=g}S_g$ for $b\\in\\{+,-\\}$. The settings with empty $G_y$ have zero starred effect. Setting labels can repeat a Bloch axis.",
+      "id": "starred-complement",
+      "lean_fragment": "      (∀ g y, (∑ b : Fin 3, E g b y) = W g) ∧\n      (∀ b y, (∑ g : Fin 2, E g b y) = effect η (r y) b) ∧\n      (∀ g, Matrix.PosSemidef (W g - E g 2 0)) ∧\n      (∀ (g b : Fin 2), E g b.castSucc 0 = if b = g then W g - E g 2 0 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true for every $n$, $\\theta$, and $\\eta$ in these ranges that **every** family at that angle is $G$-jointly measurable at efficiency $\\eta$ if and only if\n$$\n\\eta\\le \\frac{1+\\sin\\theta}{1+2\\sin\\theta}?\n$$\nThe paper proves the sufficient direction. Sharpness asks whether for every efficiency above the bound there is a family of the prescribed size and angle that fails $G$-joint measurability. The authors report numerical evidence from the symmetric triple $r_1=\\hat z$, $r_2=\\cos\\theta\\,\\hat z+\\sin\\theta\\,\\hat x$, $r_3=\\cos\\theta\\,\\hat z-\\sin\\theta\\,\\hat x$, where $\\hat x$ and $\\hat z$ are the standard coordinate unit vectors.",
+      "id": "uniform-sharpness",
+      "lean_fragment": "  ∀ (n : ℕ) (θ η : ℝ), 0 ≤ θ → θ ≤ Real.pi / 2 → 0 ≤ η → η ≤ 1 →\n    ((∀ (r : Fin (n + 3) → Fin 3 → ℝ),\n      (∀ y, (∑ i : Fin 3, (r y i) ^ 2) = 1) →\n      (∀ y, y ≠ 0 → Real.cos θ ≤ abs (∑ i : Fin 3, r 0 i * r y i)) →\n      (∃ y, y ≠ 0 ∧ abs (∑ i : Fin 3, r 0 i * r y i) = Real.cos θ) →\n      jointlyMeasurable n η r) ↔\n    η ≤ (1 + Real.sin θ) / (1 + 2 * Real.sin θ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ce2fb157f2f62e1d24dcab22f85d3f70d7f18c7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states the guarantee for each count of at least three and each admissible angle. It also asks for an incompatible family at each common efficiency above the proposed threshold.",
+      "credit": "Edwin Peter Lobo, Maria Balanzó-Juandó, and Stefano Pironio proved the sufficient bound in Appendix D and reported numerical evidence of sharpness from a symmetric triple on page eight.",
+      "motivation": "A sharp uniform threshold would determine the detection efficiency that can be guaranteed from the largest angle with the first measurement axis when a shared guess must determine its conclusive outcomes.",
+      "statement": "Fix an integer $n\\ge 3$, an angle $\\theta\\in[0,\\pi/2]$, and a common detection efficiency $\\eta\\in[0,1]$. Among indexed families of $n$ unit Bloch vectors $r_1,\\ldots,r_n\\in\\mathbb{R}^3$, consider all those with\n$$\n\\max_{2\\le y\\le n}\\arccos\\bigl(\\lvert r_1\\cdot r_y\\rvert\\bigr)=\\theta.\n$$\nIs it true for every $n$, $\\theta$, and $\\eta$ in these ranges that **every** family at that angle is $G$-jointly measurable at efficiency $\\eta$ if and only if\n$$\n\\eta\\le \\frac{1+\\sin\\theta}{1+2\\sin\\theta}?\n$$\nThe paper proves the sufficient direction. Sharpness asks whether for every efficiency above the bound there is a family of the prescribed size and angle that fails $G$-joint measurability. The authors report numerical evidence from the symmetric triple $r_1=\\hat z$, $r_2=\\cos\\theta\\,\\hat z+\\sin\\theta\\,\\hat x$, $r_3=\\cos\\theta\\,\\hat z-\\sin\\theta\\,\\hat x$, where $\\hat x$ and $\\hat z$ are the standard coordinate unit vectors.",
+      "title": "Sharp uniform efficiency bound for lossy qubit measurements"
+    },
+    "zh": {
+      "contribution": "命题对每个至少为三的测量数和每个允许的角度陈述统一保证，同时询问共同效率每次超过所给阈值时，是否都有一个相应的测量族不满足部分联合可测性。",
+      "credit": "Edwin Peter Lobo、Maria Balanzó-Juandó 和 Stefano Pironio 在附录 D 证明充分界，并于第八页报告来自对称三元组的紧性数值证据。",
+      "motivation": "当共享猜测必须确定第一项测量的有效结果时，最优统一阈值说明仅凭其余测量轴与首轴的最大夹角，可以保证多高的探测效率。",
+      "statement": "固定整数 $n\\ge 3$、角度 $\\theta\\in[0,\\pi/2]$ 及共同探测效率 $\\eta\\in[0,1]$。在由 $n$ 个单位布洛赫向量 $r_1,\\ldots,r_n\\in\\mathbb{R}^3$ 构成的带编号测量族中，考虑所有满足\n$$\n\\max_{2\\le y\\le n}\\arccos\\bigl(\\lvert r_1\\cdot r_y\\rvert\\bigr)=\\theta\n$$\n的族。对上述范围内的每个 $n$、$\\theta$ 和 $\\eta$，是否有如下等价关系？该角度的**每个**测量族在效率 $\\eta$ 下都具有 $G$-联合可测性，当且仅当\n$$\n\\eta\\le \\frac{1+\\sin\\theta}{1+2\\sin\\theta}?\n$$\n原文证明了充分方向。紧性问题问的是，效率每次超过该界时，是否都存在一个具有指定测量数和角度且不具有 $G$-联合可测性的测量族。作者报告了对称三元组的数值证据，其中 $r_1=\\hat z$、$r_2=\\cos\\theta\\,\\hat z+\\sin\\theta\\,\\hat x$、$r_3=\\cos\\theta\\,\\hat z-\\sin\\theta\\,\\hat x$，$\\hat x$ 和 $\\hat z$ 为标准坐标单位向量。",
+      "title": "有损量子比特测量的最优统一效率界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222229-CC12-SharpUniformEfficiencyForLossyQubitMeasurements",
+  "review_scope": {
+    "boundary_cases": "At zero angle the axes are collinear and a common sharp measurement with output relabeling and loss covers the efficiency endpoint. At pi over two an orthogonal axis attains the maximum and the threshold is two thirds.",
+    "correspondence": {
+      "conclusion": "The universal family guarantee holds precisely up to and including the threshold. Its converse direction asserts existence of a family failing partial joint measurability at every efficiency above that threshold.",
+      "correspondence": "The finite setting index starts at zero in Lean. Absolute inner products and one attained cosine bound encode the exact axis angle. The witness clauses reproduce normalization, common marginals, observed effects and first-setting determinism.",
+      "definitions": "Use the lossy projective qubit effects from Equations Thirteen and Nineteen and the deterministic partial parent POVMs of Definition Two. Only the first setting has a nonempty guessed subset.",
+      "hypotheses": "The family is finite, indexed and has at least three settings. All Bloch vectors are real unit vectors, the angle is the exact maximum acute angle with the first axis and the efficiency is common.",
+      "reviewer": "site-review-TbIjSONNYACGd6tdArvMjkiskp9JARuSfWHeJJxW6UM",
+      "scope": "The mathematical claim is the first-setting uniform threshold for three or more settings. Equation Thirty-Six treats two settings and case c asks a separate question with conclusive guesses at every setting.",
+      "source_statement": "Section Four, subsection B, case d of arXiv preprint 2605.16151 version one gives the sufficient bound and the largest axis angle in Equations Thirty-Seven and Thirty-Eight, then reports numerical tightness using a symmetric triple."
+    },
+    "dependencies": "The source uses Definition Two, Observation Two and the lossy Pauli model. Appendix D gives the sufficient construction. The independent sharpness question in this version is motivated by numerical data.",
+    "domains": "All real angles from zero to pi over two and all real efficiencies from zero to one are included. Labels may repeat an axis. The matrix space is complex and two-dimensional on each side.",
+    "nonvacuity": "The symmetric triple has the prescribed maximum at every angle. Duplicating the first measurement fills any larger indexed family and preserves the maximum.",
+    "preparer": "site-publication-9ce2fb157f2f62e1d24dcab22f85d3f70d7f18c7",
+    "reviewer": "site-review-TbIjSONNYACGd6tdArvMjkiskp9JARuSfWHeJJxW6UM",
+    "source_sha256": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14",
+    "target_digest": "2928c909627b7d74ea9f161fd69b3baed4f1b1f30c9c2c37ca456af4c42d3f0c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edwin Peter Lobo",
+      "Maria Balanzó-Juandó",
+      "Stefano Pironio"
+    ],
+    "locator": "Section Four, subsection B, case d, Equations Thirty-Seven and Thirty-Eight and the following paragraph on page eight.",
+    "path": "README.md",
+    "prior_credit": "Lobo, Balanzó-Juandó, and Pironio reported numerical evidence for sharpness using the symmetric triple. They proved the uniform sufficient bound in Appendix D.",
+    "revision": "9ce2fb157f2f62e1d24dcab22f85d3f70d7f18c7",
+    "sha256": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14"
+  },
+  "source_digest": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14",
+  "sources": {
+    "README.md": {
+      "sha256": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix\n\ndef wishpool_target_prop : Prop :=\n  let QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n  let blochMatrix (r : Fin 3 → ℝ) : QubitMatrix :=\n    !![(r 2 : ℂ), (r 0 : ℂ) - (r 1 : ℂ) * Complex.I;\n       (r 0 : ℂ) + (r 1 : ℂ) * Complex.I, -(r 2 : ℂ)]\n  let effect (η : ℝ) (r : Fin 3 → ℝ) (b : Fin 3) : QubitMatrix :=\n    if b = 2 then ((1 - η : ℝ) : ℂ) • (1 : QubitMatrix)\n    else (η : ℂ) • ((1 / 2 : ℂ) • ((1 : QubitMatrix) +\n      blochMatrix (if b = 0 then r else -r)))\n  let jointlyMeasurable (n : ℕ) (η : ℝ) (r : Fin (n + 3) → Fin 3 → ℝ) : Prop :=\n    ∃ (E : Fin 2 → Fin 3 → Fin (n + 3) → QubitMatrix) (W : Fin 2 → QubitMatrix),\n      (∀ g b y, Matrix.PosSemidef (E g b y)) ∧\n      (∀ y, (∑ g : Fin 2, ∑ b : Fin 3, E g b y) = (1 : QubitMatrix)) ∧\n      (∀ g y, (∑ b : Fin 3, E g b y) = W g) ∧\n      (∀ b y, (∑ g : Fin 2, E g b y) = effect η (r y) b) ∧\n      (∀ g, Matrix.PosSemidef (W g - E g 2 0)) ∧\n      (∀ (g b : Fin 2), E g b.castSucc 0 = if b = g then W g - E g 2 0 else 0)\n  ∀ (n : ℕ) (θ η : ℝ), 0 ≤ θ → θ ≤ Real.pi / 2 → 0 ≤ η → η ≤ 1 →\n    ((∀ (r : Fin (n + 3) → Fin 3 → ℝ),\n      (∀ y, (∑ i : Fin 3, (r y i) ^ 2) = 1) →\n      (∀ y, y ≠ 0 → Real.cos θ ≤ abs (∑ i : Fin 3, r 0 i * r y i)) →\n      (∃ y, y ≠ 0 ∧ abs (∑ i : Fin 3, r 0 i * r y i) = Real.cos θ) →\n      jointlyMeasurable n η r) ↔\n    η ≤ (1 + Real.sin θ) / (1 + 2 * Real.sin θ))\n",
+    "state": "preparing",
+    "target_digest": "2928c909627b7d74ea9f161fd69b3baed4f1b1f30c9c2c37ca456af4c42d3f0c"
+  },
+  "target_id": "proposition"
+}

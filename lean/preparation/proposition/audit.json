@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest count is three. Zero and pi over two are admitted for the angle, and zero and one are admitted for efficiency.",
+      "clause": "family-domain",
+      "conclusion": "The range of the count, the two real parameters and the family of unit vectors agree with the sharpness assertion motivated on page eight.",
+      "definitions": "The manuscript uses the total number of measurements. Lean uses a natural offset and indexes its count plus three settings by a finite type.",
+      "dependencies": "This encoding uses natural and finite indexing, real arithmetic, and finite coordinate sums from Mathlib.",
+      "hypotheses": "Each vector has three real components with sum of squares one. The angle and efficiency are confined to the two stated closed intervals.",
+      "nonvacuity": "For any allowed angle the symmetric triple gives unit vectors, and settings can be added using copies of the first axis.",
+      "quantifiers": "The outer universal binders fix a measurement count, a real angle and a real common efficiency. The inner binder ranges over all indexed Bloch vector families.",
+      "scope_and_credit": "Equations Eighteen and Thirty-Eight fix the model and geometry. The three-setting minimum comes from the symmetric example used in the sharpness paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At angle zero every axis is collinear with the first. At pi over two at least one of the later axes is orthogonal to the first.",
+      "clause": "maximum-axis-angle",
+      "conclusion": "The arccosine reverses order on the closed unit interval. Requiring the corresponding cosine bound and an equality gives the precise maximum angle.",
+      "definitions": "Equation Thirty-Eight takes the maximum arccosine of the absolute inner product of the first unit vector with each later unit vector.",
+      "dependencies": "This translation uses the Euclidean dot product, the monotonicity of arccosine on absolute inner products, and finite attainment.",
+      "hypotheses": "The inner products of unit vectors have absolute value in the closed unit interval, and the given angle is between zero and pi over two.",
+      "nonvacuity": "The displayed symmetric triple attains the prescribed angle, including at both endpoints. Indices can refer to coinciding axes.",
+      "quantifiers": "Every later setting meets the cosine lower bound, and at least one later setting attains it.",
+      "scope_and_credit": "The angle follows Equation Thirty-Eight and Figure Three. The full double cone aperture in the figure is twice that angle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero efficiency both conclusive effects vanish. At unit efficiency the no-click effect vanishes.",
+      "clause": "lossy-pauli-effects",
+      "conclusion": "The two conclusive effects are efficiency times their corresponding projectors, and the no-click effect is the remaining efficiency weight times the identity.",
+      "definitions": "Lean's diagonal and off-diagonal entries implement the usual Pauli combination with the correct sign of the imaginary unit in each off-diagonal entry.",
+      "dependencies": "Equation Thirteen supplies the loss rule. Equations Eighteen and Nineteen supply the qubit model and the conclusive projectors.",
+      "hypotheses": "The model uses complex two-by-two matrices, real unit Bloch vectors, and a detection efficiency in the closed unit interval.",
+      "nonvacuity": "Each unit vector supplies opposite rank-one projectors, and the noisy effects sum to identity at each allowed efficiency.",
+      "quantifiers": "Each indexed setting has effects for two conclusive signs and one no-click result, with the same efficiency throughout the family.",
+      "scope_and_credit": "This specialization uses detection loss and the two conclusive outcomes of the projective qubit observables on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same guessed subsets apply when a conclusive effect or the no-click effect has zero efficiency weight.",
+      "clause": "guessing-scope",
+      "conclusion": "The matching conclusive branch at the first setting takes the starred remainder and the nonmatching conclusive branch has zero effect.",
+      "definitions": "The two-element guess type codes the two conclusive signs. Its inclusion into the three-element outcome type preserves their labels.",
+      "dependencies": "This is Definition Two specialized to the first-setting guessing pattern specified in Section Four, subsection B, case d.",
+      "hypotheses": "The guessed subset is the two signs at the first setting and empty at every later setting. The no-click label is outside the first guessed subset.",
+      "nonvacuity": "The later empty subsets contribute a single dummy coordinate to each deterministic guess tuple, so the tuples are represented by the two first-setting signs.",
+      "quantifiers": "One deterministic sign is chosen for the first setting, and both conclusive labels at that setting are tested for each guess.",
+      "scope_and_credit": "The inputs are ordered by setting label. The first input retains its special role regardless of whether another setting shares its axis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive semidefinite condition permits zero matrices, including when a lossy outcome has zero weight at an endpoint.",
+      "clause": "parent-povms",
+      "conclusion": "Lean explicitly requires each witness effect to be positive semidefinite and the double sum to equal the identity at each setting.",
+      "definitions": "At each setting the witness effects form a POVM on the pair of the sign guess and the three-valued actual outcome.",
+      "dependencies": "The requirement that the witness effects form POVMs is part of Definition Two before its displayed marginal equations.",
+      "hypotheses": "All witness matrices are complex two-by-two positive semidefinite operators. The sum over both outcome indexes is required separately for each setting.",
+      "nonvacuity": "For instance at zero detection efficiency the witnesses can concentrate on the no-click outcome and sum to the identity.",
+      "quantifiers": "For each family a single witness array and common marginal are existentially chosen, with one positivity condition for every entry.",
+      "scope_and_credit": "This clause concerns the witness used in the original partial joint-measurability definition on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The no-click outcome enters both marginal sums even when its prescribed effect vanishes at unit efficiency.",
+      "clause": "common-and-observed-marginals",
+      "conclusion": "The shared marginal is independent of setting as in Equation Nine, and the observed outcome marginal agrees with the prescribed effect as in Equation Ten.",
+      "definitions": "Summing over observed outcomes gives the common guess marginal. Summing over guesses gives the noisy observable effect.",
+      "dependencies": "This specialization uses the no-signaling and consistency equations of Definition Two along with the lossy effect from Equation Thirteen.",
+      "hypotheses": "Both marginal requirements use the same witness array appearing in positivity and normalization, with no extra setting-dependent guess marginal.",
+      "nonvacuity": "The common marginals automatically give positive effects with total identity because they sum positive terms in any one setting.",
+      "quantifiers": "The first marginal equality is required for every guess and setting. The second is required for every observed outcome and setting.",
+      "scope_and_credit": "The common marginal covers the two first-setting guesses while consistency preserves all outcomes at all settings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero efficiency a first-setting starred effect may vanish. At unit efficiency its no-click term vanishes by consistency and positivity.",
+      "clause": "starred-complement",
+      "conclusion": "The first starred effect is the common marginal minus the no-click contribution. Later starred effects vanish and their positivity follows from zero.",
+      "definitions": "Definition Two subtracts the sum over the complement of the guessed subset. At the first setting this complement contains precisely the no-click outcome.",
+      "dependencies": "The complement bar is visible in the fixed PDF below Equation Eleven. Appendix B repeats the same formula after Equation B Three.",
+      "hypotheses": "For every later setting all outcomes lie in the complement, so the sum being subtracted is the common marginal provided by the no-signaling equation.",
+      "nonvacuity": "The first remainder is the sum of the two conclusive witness effects by the common marginal identity, so the positive semidefinite condition is compatible with the witness.",
+      "quantifiers": "The first-setting positivity and matching equations run over both guesses. Later settings have no outcome in their guessed subsets.",
+      "scope_and_credit": "The finite-index encoding preserves the exact starred remainder rule in case d and uses the marginal equality to discharge the automatic later-setting conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound equals one at angle zero and two thirds at pi over two. Equality in the efficiency comparison is included.",
+      "clause": "uniform-sharpness",
+      "conclusion": "Below or at the bound every eligible family admits a witness. Above it the claimed sharpness means some eligible family fails the witness property.",
+      "definitions": "The fraction in Equation Thirty-Seven uses one plus sine in the numerator and one plus twice sine in the denominator. The angle is the maximum in Equation Thirty-Eight.",
+      "dependencies": "Appendix D supplies the sufficient direction. The page-eight numerical results motivate the converse, and the sharper two-setting claim is recorded separately.",
+      "hypotheses": "Only unit families at exactly the prescribed maximum axis angle are tested. The common efficiency and the angle both lie in their closed physical domains.",
+      "nonvacuity": "The symmetric triple and repetitions give admissible indexed families of every claimed size. Retaining the first three settings preserves the relevant restriction in Observation Two.",
+      "quantifiers": "For each fixed count, angle and common efficiency, the entire universal statement over families is equivalent to the single efficiency inequality.",
+      "scope_and_credit": "Lobo, Balanzó-Juandó, and Pironio own the original numerical sharpness assertion. Their lower bound and the separate analytic two-setting result have their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e55a9a91f147c620808dea0b07f98dee70c8b78758ecd6bf7d70bfd45cfd3b26",
+  "repository": "lean4human/L4H-20261211-222229-CC12-SharpUniformEfficiencyForLossyQubitMeasurements",
+  "reviewer_operation": "site-review-TbIjSONNYACGd6tdArvMjkiskp9JARuSfWHeJJxW6UM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers both sides of the uniform threshold, with the quantifiers fixed at each measurement count, exact maximum angle and common efficiency. The frozen assumptions match the qubit effects, all witness marginal equations and the complement-based starred effect in Definition Two. The authors' symmetric triple and their restriction observation identify the sharpness claim for at least three settings. The proof of sufficiency and the numerical evidence for sharpness are credited to the original authors with their respective scope.",
+  "source_digest": "2b4d5aff50a5812fa62c6e767547431290736a9373a6e68be2c2fd260cf6cf14",
+  "target_id": "proposition"
+}
